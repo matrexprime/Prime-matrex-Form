@@ -1,0 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Oi&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
+:root {
+  --bg-offwhite: #f8f6f1;
+  --card-bg: #ffffff;
+  --green-light: #e6f2e9;
+  --green-soft: #a3c9ae;
+  --green-accent: #7aa887;
+  --green-hover: #5d866c;
+  --text-main: #2d2a26;
+  --text-muted: #78716c;
+  --border-color: #dde6df;
+  --radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Cairo", sans-serif;
+}
+
+body {
+  background: var(--bg-offwhite) url("image/img-bg.jpeg") center/cover no-repeat
+    fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 14px 24px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-family: "Oi", serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin-left: 20px;
+  color: var(--green-hover);
+  letter-spacing: 1.5px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nav-logo img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Soft ambient light blobs */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(75px);
+  opacity: 0.65;
+}
+
+body::before {
+  width: 280px;
+  height: 280px;
+  background: var(--green-light);
+  top: -80px;
+  left: -80px;
+}
+
+body::after {
+  width: 250px;
+  height: 250px;
+  background: #dce8de;
+  bottom: -70px;
+  right: -70px;
+}
+
+/* Compact Form Card */
+.form-wrapper {
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 640px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 18px 42px 2px rgba(122, 168, 135, 0.36),
+    0 6px 14px rgba(0, 0, 0, 0.09);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.form-header h1 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.form-header p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* First & Last Name grid */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.input-group {
+  margin-bottom: 10px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--text-main);
+}
+
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-box input,
+.input-box select,
+.input-box textarea {
+  width: 100%;
+  background-color: var(--bg-offwhite);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.input-box textarea {
+  padding: 8px 12px;
+  min-height: 60px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.input-box select {
+  cursor: pointer;
+}
+
+.input-box input::placeholder,
+.input-box textarea::placeholder {
+  color: #a8a29e;
+  font-size: 0.76rem;
+}
+
+.input-box input:focus,
+.input-box select:focus,
+.input-box textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--green-accent);
+  box-shadow: 0 0 0 3px rgba(122, 168, 135, 0.16);
+}
+
+/* Terms & Conditions */
+.terms-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 12px 0;
+  padding: 8px 10px;
+  background-color: #f4f9f5;
+  border: 1px dashed var(--green-soft);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.terms-group input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--green-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-group label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.terms-group label a {
+  color: var(--green-hover);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.terms-group label a:hover {
+  border-color: var(--green-hover);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--green-soft), var(--green-accent));
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(122, 168, 135, 0.28);
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, var(--green-accent), var(--green-hover));
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(93, 134, 108, 0.34);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Success message */
+.success-msg {
+  display: none;
+  text-align: center;
+  padding: 16px 8px;
+}
+
+.success-msg .check-circle {
+  width: 48px;
+  height: 48px;
+  background: var(--green-light);
+  color: var(--green-hover);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin: 0 auto 10px;
+}
+
+.success-msg h2 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.success-msg p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+#applicantName {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 86px 12px 20px;
+    background-attachment: scroll;
+  }
+
+  .navbar {
+    height: 70px;
+    padding: 0 16px;
+  }
+
+  .nav-brand {
+    font-size: 23px;
+    margin-left: 25px;
+    display: flex;
+    text-align: center;
+    letter-spacing: 1.5px;
+  }
+
+  .nav-logo img {
+    display: none;
+  }
+
+  .form-wrapper {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .form-header h1 {
+    font-size: 1.12rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .input-box input,
+  .input-box select,
+  .input-box textarea {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  .terms-group {
+    justify-content: flex-start;
+  }
+
+  .submit-btn {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
